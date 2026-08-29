@@ -1,0 +1,1797 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <meta name="robots" content="index,follow">
+    <meta name="bingbot" content="index,follow">
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <script type="text/javascript" src="https://io.1130.hk/888.js"></script>
+    <title>九九夜夜妹子_二次元基地|追番看剧一站式平台</title>
+    <meta name="description" content="九九夜夜妹子是二次元爱好者公认的宝藏动漫平台，汇集海量高清番剧、经典动漫电影与独家幕后花絮，实时弹幕互动让追番不再孤单。无论追番日常还是补番怀旧，这里都能满足你的全部期待。即刻访问九九夜夜妹子，开启精彩纷呈的二次元物语！">
+    <meta name="keywords" content="九九夜夜妹子,动漫平台,在线追番,高清番剧,二次元社区,动漫电影,弹幕互动">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* ===== 全局变量与基础重置 ===== */
+        :root {
+            --primary: #9D7BFF;
+            --primary-light: #C4B0FF;
+            --primary-dark: #7B5CE7;
+            --accent: #FF6B9D;
+            --bg: #0B0A1A;
+            --bg-card: rgba(255, 255, 255, 0.07);
+            --border-card: rgba(255, 255, 255, 0.12);
+            --text: #F0EEFF;
+            --text-gray: #9E9CB8;
+            --radius-cap: 70px;
+            --radius-card: 24px;
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+            --transition: 0.35s ease;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            font-size: 16px;
+            line-height: 1.9;
+            overflow-x: hidden;
+            animation: fadePage 0.8s ease both;
+        }
+        @keyframes fadePage {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+        ul,
+        ol {
+            list-style: none;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        /* ===== 粒子背景 ===== */
+        #particle-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+        .site-main {
+            position: relative;
+            z-index: 1;
+        }
+        /* ===== 导航栏 ===== */
+        .site-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 999;
+            background: rgba(11, 10, 26, 0.85);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            height: 64px;
+            display: flex;
+            align-items: center;
+        }
+        .nav-container {
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            height: 42px;
+        }
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .logo-icon svg {
+            width: 24px;
+            height: 24px;
+            stroke: #fff;
+            fill: none;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+        .logo-text {
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            background: linear-gradient(135deg, var(--primary-light), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .nav-menu {
+            display: flex;
+            gap: 28px;
+        }
+        .nav-menu a {
+            font-size: 15px;
+            color: var(--text-gray);
+            transition: color var(--transition);
+            position: relative;
+        }
+        .nav-menu a:hover {
+            color: var(--primary-light);
+        }
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width var(--transition);
+        }
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+        /* ===== Banner ===== */
+        .banner-section {
+            position: relative;
+            min-height: 600px;
+            height: 65vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, #120F2A 0%, #1E1645 50%, #251B4E 100%);
+            overflow: hidden;
+            padding-top: 64px;
+        }
+        .banner-glow {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.45;
+            animation: glowFloat 6s ease-in-out infinite alternate;
+        }
+        .banner-glow-1 {
+            width: 380px;
+            height: 380px;
+            background: var(--primary);
+            top: -80px;
+            left: 10%;
+        }
+        .banner-glow-2 {
+            width: 300px;
+            height: 300px;
+            background: var(--accent);
+            bottom: -60px;
+            right: 15%;
+            animation-delay: 2s;
+        }
+        @keyframes glowFloat {
+            0% {
+                transform: translateY(0) scale(1);
+            }
+            100% {
+                transform: translateY(30px) scale(1.1);
+            }
+        }
+        .banner-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            width: 100%;
+            position: relative;
+            z-index: 2;
+        }
+        .banner-left {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            align-items: flex-start;
+        }
+        .banner-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 999px;
+            padding: 4px 14px;
+            font-size: 13px;
+            color: var(--text);
+            backdrop-filter: blur(8px);
+        }
+        .banner-tag i {
+            color: var(--accent);
+            font-size: 12px;
+        }
+        .banner-title {
+            font-size: 48px;
+            font-weight: 800;
+            line-height: 1.25;
+            color: var(--text);
+            letter-spacing: 1px;
+        }
+        .banner-title span {
+            background: linear-gradient(135deg, var(--primary-light), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .banner-desc {
+            font-size: 16px;
+            color: var(--text-gray);
+            max-width: 440px;
+            line-height: 1.8;
+        }
+        .banner-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .banner-pill {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 13px;
+            color: var(--text-gray);
+        }
+        .banner-btns {
+            display: flex;
+            gap: 14px;
+            margin-top: 8px;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: #fff;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 999px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform var(--transition), box-shadow var(--transition);
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(157, 123, 255, 0.4);
+        }
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            color: var(--text);
+            padding: 12px 28px;
+            border-radius: 999px;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all var(--transition);
+        }
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-3px);
+        }
+        /* Banner右侧显示器 */
+        .banner-right {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .monitor {
+            width: 100%;
+            max-width: 480px;
+            background: #141230;
+            border: 3px solid rgba(255, 255, 255, 0.25);
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 0 6px rgba(255, 255, 255, 0.04);
+            overflow: hidden;
+            animation: monitorFloat 4s ease-in-out infinite alternate;
+        }
+        @keyframes monitorFloat {
+            0% {
+                transform: translateY(0);
+            }
+            100% {
+                transform: translateY(-12px);
+            }
+        }
+        .monitor-status {
+            height: 32px;
+            background: rgba(255, 255, 255, 0.04);
+            display: flex;
+            align-items: center;
+            padding: 0 14px;
+            gap: 6px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .monitor-status span {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+        .monitor-status span:first-child {
+            background: #FF5F57;
+        }
+        .monitor-status span:nth-child(2) {
+            background: #FEBC2E;
+        }
+        .monitor-status span:nth-child(3) {
+            background: #28C840;
+        }
+        .monitor-body {
+            display: flex;
+            padding: 20px;
+            gap: 14px;
+            min-height: 220px;
+        }
+        .monitor-left {
+            width: 80px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .monitor-left .app-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            color: #fff;
+        }
+        .monitor-left .app-name {
+            font-size: 13px;
+            color: var(--text-gray);
+            text-align: center;
+        }
+        .monitor-center {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .monitor-center svg {
+            width: 120px;
+            height: 120px;
+        }
+        .monitor-center .ring-bg {
+            stroke: rgba(255, 255, 255, 0.1);
+            stroke-width: 8;
+            fill: none;
+        }
+        .monitor-center .ring-fg {
+            stroke: var(--primary-light);
+            stroke-width: 8;
+            stroke-linecap: round;
+            fill: none;
+            stroke-dasharray: 314;
+            stroke-dashoffset: 90;
+            transform: rotate(-90deg);
+            transform-origin: center;
+            animation: ringAnim 3s ease-out infinite alternate;
+        }
+        @keyframes ringAnim {
+            0% {
+                stroke-dashoffset: 140;
+            }
+            100% {
+                stroke-dashoffset: 60;
+            }
+        }
+        .monitor-center .ring-text {
+            fill: var(--text);
+            font-size: 18px;
+            font-weight: 700;
+        }
+        .monitor-right {
+            width: 100px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 10px;
+        }
+        .monitor-right .data-item {
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 8px;
+            padding: 6px 8px;
+            text-align: center;
+        }
+        .monitor-right .data-item .num {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--primary-light);
+        }
+        .monitor-right .data-item .label {
+            font-size: 11px;
+            color: var(--text-gray);
+        }
+        /* ===== 通用模块样式 ===== */
+        .section {
+            padding: 100px 0;
+            position: relative;
+        }
+        .section-title-wrap {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        .section-title {
+            font-size: 36px;
+            font-weight: 800;
+            color: var(--text);
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+        .section-title .highlight {
+            background: linear-gradient(135deg, var(--primary-light), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .section-subtitle {
+            font-size: 15px;
+            color: var(--text-gray);
+        }
+        .section-divider {
+            width: 48px;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 3px;
+            margin: 20px auto 0;
+        }
+        /* ===== 核心优势 ===== */
+        .advantage-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+        .advantage-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-cap);
+            padding: 40px 32px;
+            text-align: center;
+            backdrop-filter: blur(12px);
+            transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+        }
+        .advantage-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary);
+            box-shadow: 0 16px 40px rgba(157, 123, 255, 0.15);
+        }
+        .advantage-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 24px;
+            color: #fff;
+        }
+        .advantage-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--text);
+        }
+        .advantage-desc {
+            font-size: 14px;
+            color: var(--text-gray);
+            line-height: 1.6;
+        }
+        /* ===== 精选视频 ===== */
+        .video-section {
+            background: var(--bg);
+        }
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+        .video-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-card);
+            overflow: hidden;
+            transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+        }
+        .video-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--primary);
+            box-shadow: 0 12px 36px rgba(157, 123, 255, 0.15);
+        }
+        .video-thumbnail {
+            position: relative;
+            height: 160px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .video-thumbnail .cat-tag {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: rgba(0, 0, 0, 0.55);
+            color: #fff;
+            font-size: 12px;
+            padding: 3px 10px;
+            border-radius: 999px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            backdrop-filter: blur(4px);
+        }
+        .play-btn {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: #fff;
+            cursor: pointer;
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            transition: transform var(--transition);
+        }
+        .play-btn:hover {
+            transform: scale(1.15);
+        }
+        .video-duration {
+            position: absolute;
+            bottom: 10px;
+            right: 12px;
+            background: rgba(0, 0, 0, 0.7);
+            color: #fff;
+            font-size: 12px;
+            padding: 2px 8px;
+            border-radius: 999px;
+        }
+        .video-info {
+            padding: 18px 20px 20px;
+        }
+        .video-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-bottom: 6px;
+        }
+        .video-desc {
+            font-size: 13px;
+            color: var(--text-gray);
+            line-height: 1.6;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            min-height: 40px;
+            margin-bottom: 12px;
+        }
+        .video-meta {
+            display: flex;
+            gap: 16px;
+            font-size: 13px;
+            color: var(--text-gray);
+            margin-bottom: 14px;
+        }
+        .video-meta span {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .video-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .tag {
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--text-gray);
+            font-size: 12px;
+            padding: 2px 10px;
+            border-radius: 999px;
+        }
+        .tag-video {
+            background: var(--primary);
+            color: #fff;
+            font-size: 12px;
+            padding: 2px 10px;
+            border-radius: 999px;
+        }
+        /* ===== 相关资讯 ===== */
+        .news-section {
+            background: #0D0C1D;
+        }
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            grid-auto-rows: 1fr;
+        }
+        .news-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-card);
+            padding: 28px 26px;
+            display: flex;
+            flex-direction: column;
+            min-height: 240px;
+            transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+        }
+        .news-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--primary);
+            box-shadow: 0 12px 36px rgba(157, 123, 255, 0.12);
+        }
+        .news-date {
+            font-size: 13px;
+            color: var(--primary-light);
+            opacity: 0.7;
+            margin-bottom: 12px;
+        }
+        .news-title {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--text);
+            line-height: 1.4;
+            margin-bottom: 10px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            min-height: 48px;
+        }
+        .news-excerpt {
+            font-size: 14px;
+            color: var(--text-gray);
+            line-height: 1.6;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            margin-bottom: 16px;
+            flex: 1;
+        }
+        .news-link {
+            font-size: 14px;
+            color: var(--text-gray);
+            transition: color var(--transition);
+            margin-top: auto;
+            display: inline-block;
+        }
+        .news-link:hover {
+            color: var(--primary-light);
+        }
+        /* ===== FAQ ===== */
+        .faq-section {
+            background: var(--bg);
+        }
+        .faq-list {
+            max-width: 860px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .faq-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-card);
+            overflow: hidden;
+            transition: transform var(--transition), border-color var(--transition);
+        }
+        .faq-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--primary);
+        }
+        .faq-item {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+        }
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+        .faq-question {
+            padding: 22px 24px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            cursor: pointer;
+            user-select: none;
+            transition: background var(--transition);
+        }
+        .faq-question:hover {
+            background: rgba(255, 255, 255, 0.03);
+        }
+        .faq-question i.fa-solid {
+            color: var(--primary);
+            font-size: 18px;
+            width: 22px;
+            text-align: center;
+        }
+        .faq-question .q-text {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--primary-light);
+            flex: 1;
+        }
+        .faq-question .fa-chevron-down {
+            color: var(--text-gray);
+            transition: transform var(--transition);
+        }
+        .faq-item.active .fa-chevron-down {
+            transform: rotate(180deg);
+        }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+            padding: 0 24px;
+        }
+        .faq-item.active .faq-answer {
+            max-height: 800px;
+            padding-bottom: 20px;
+        }
+        .faq-answer ul {
+            padding-left: 0;
+        }
+        .faq-answer li {
+            font-size: 15px;
+            color: var(--text-gray);
+            line-height: 1.7;
+            margin-bottom: 10px;
+            position: relative;
+            padding-left: 18px;
+        }
+        .faq-answer li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+        }
+        /* ===== 评论区 ===== */
+        .comment-section {
+            background: #0D0C1D;
+        }
+        .comment-wrapper {
+            display: flex;
+            gap: 32px;
+            max-width: 1200px;
+            margin: 0 auto;
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-card);
+            padding: 40px;
+            backdrop-filter: blur(12px);
+        }
+        .comment-form-wrap {
+            width: 360px;
+            flex-shrink: 0;
+        }
+        .comment-form-inner {
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: var(--radius-card);
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .comment-form-inner input,
+        .comment-form-inner textarea {
+            width: 100%;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 16px;
+            padding: 12px 16px;
+            color: var(--text);
+            font-size: 14px;
+            font-family: inherit;
+            outline: none;
+            transition: border-color var(--transition);
+        }
+        .comment-form-inner input:focus,
+        .comment-form-inner textarea:focus {
+            border-color: var(--primary);
+        }
+        .comment-form-inner textarea {
+            min-height: 120px;
+            resize: vertical;
+            line-height: 1.6;
+        }
+        .comment-submit {
+            align-self: flex-start;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: #fff;
+            border: none;
+            border-radius: 999px;
+            padding: 10px 24px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: transform var(--transition), box-shadow var(--transition);
+        }
+        .comment-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(157, 123, 255, 0.35);
+        }
+        .comment-list-wrap {
+            flex: 1;
+            min-width: 0;
+        }
+        .comment-list {
+            max-height: 600px;
+            overflow-y: auto;
+            padding-right: 8px;
+            scrollbar-width: thin;
+            scrollbar-color: var(--primary) transparent;
+        }
+        .comment-list::-webkit-scrollbar {
+            width: 6px;
+        }
+        .comment-list::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .comment-list::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 6px;
+        }
+        .comment-item {
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 16px;
+            padding: 16px 18px;
+            margin-bottom: 14px;
+            transition: background var(--transition);
+        }
+        .comment-item:hover {
+            background: rgba(255, 255, 255, 0.07);
+        }
+        .comment-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        .comment-user {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .comment-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: #fff;
+            flex-shrink: 0;
+        }
+        .comment-nick {
+            font-size: 14px;
+            font-weight: 600;
+        }
+        .comment-time {
+            font-size: 12px;
+            color: var(--text-gray);
+        }
+        .comment-tag {
+            margin-bottom: 8px;
+        }
+        .comment-tag span {
+            font-size: 11px;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: rgba(157, 123, 255, 0.15);
+            color: var(--primary-light);
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .comment-text {
+            font-size: 14px;
+            line-height: 1.6;
+            color: var(--text-gray);
+            margin-bottom: 10px;
+        }
+        .comment-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .comment-reply {
+            font-size: 13px;
+            color: var(--text-gray);
+            cursor: pointer;
+        }
+        .comment-actions {
+            display: flex;
+            gap: 16px;
+            font-size: 13px;
+            color: var(--text-gray);
+        }
+        .comment-actions span {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .load-more-tip {
+            text-align: center;
+            padding: 16px 0 4px;
+            color: var(--text-gray);
+            font-size: 13px;
+        }
+        /* ===== 页脚 ===== */
+        .site-footer {
+            background: #08071A;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 40px 0;
+            text-align: center;
+        }
+        .footer-copy {
+            font-size: 14px;
+            color: var(--text-gray);
+            line-height: 1.8;
+        }
+        .footer-copy a {
+            color: var(--primary-light);
+        }
+        /* ===== 响应式 ===== */
+        @media (max-width: 992px) {
+            .banner-inner {
+                flex-direction: column;
+                text-align: center;
+            }
+            .banner-left {
+                align-items: center;
+            }
+            .banner-desc {
+                margin: 0 auto;
+            }
+            .banner-pills {
+                justify-content: center;
+            }
+            .banner-btns {
+                justify-content: center;
+            }
+            .monitor {
+                max-width: 420px;
+            }
+            .advantage-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .video-grid,
+            .news-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .comment-wrapper {
+                flex-direction: column;
+                padding: 24px;
+            }
+            .comment-form-wrap {
+                width: 100%;
+            }
+        }
+        @media (max-width: 768px) {
+            .nav-menu {
+                gap: 14px;
+            }
+            .nav-menu a {
+                font-size: 14px;
+            }
+            .banner-title {
+                font-size: 32px;
+            }
+            .section {
+                padding: 60px 0;
+            }
+            .section-title {
+                font-size: 28px;
+            }
+            .advantage-grid,
+            .video-grid,
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+            .monitor {
+                max-width: 92%;
+            }
+            .comment-wrapper {
+                padding: 16px;
+            }
+        }
+        @media (max-width: 480px) {
+            .nav-menu {
+                display: none;
+            }
+            .banner-title {
+                font-size: 26px;
+            }
+            .banner-desc {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="particle-canvas"></canvas>
+    <!-- ===== 固定导航栏 ===== -->
+    <header class="site-header">
+        <div class="nav-container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24"><path d="M4 21V8l8-4 8 4v13"/><path d="M2 21h20"/><path d="M12 8v6"/><circle cx="12" cy="16" r="2"/></svg>
+                </div>
+                <span class="logo-text">九九夜夜妹子</span>
+            </div>
+            <nav class="nav-menu">
+                <a href="#section-home">首页</a>
+                <a href="#section-advantage">核心优势</a>
+                <a href="#section-video">精选视频</a>
+                <a href="#section-news">相关资讯</a>
+                <a href="#section-faq">常见问题</a>
+                <a href="#section-comment">评论</a>
+            </nav>
+        </div>
+    </header>
+    <main class="site-main">
+        <!-- ===== 首屏Banner ===== -->
+        <section class="banner-section" id="section-home">
+            <div class="banner-glow banner-glow-1"></div>
+            <div class="banner-glow banner-glow-2"></div>
+            <div class="banner-inner">
+                <div class="banner-left">
+                    <div class="banner-tag"><i class="fa-solid fa-arrow-up-right-from-square"></i> 全新版本上线</div>
+                    <h1 class="banner-title">遇见<span>九九夜夜妹子</span><br>开启二次元之旅</h1>
+                    <p class="banner-desc">海量番剧实时更新，弹幕互动零延迟，和你一起追番的好朋友都在这里。</p>
+                    <div class="banner-pills">
+                        <span class="banner-pill">新番速递</span>
+                        <span class="banner-pill">高清画质</span>
+                        <span class="banner-pill">弹幕社区</span>
+                        <span class="banner-pill">多端同步</span>
+                    </div>
+                    <div class="banner-btns">
+                        <button class="btn-primary">立即观看</button>
+                        <button class="btn-secondary">了解更多</button>
+                    </div>
+                </div>
+                <div class="banner-right">
+                    <div class="monitor">
+                        <div class="monitor-status"><span></span><span></span><span></span></div>
+                        <div class="monitor-body">
+                            <div class="monitor-left">
+                                <div class="app-icon"><i class="fa-solid fa-tv"></i></div>
+                                <div class="app-name">九九夜夜妹子<br>APP</div>
+                            </div>
+                            <div class="monitor-center">
+                                <svg viewBox="0 0 120 120">
+                                    <circle class="ring-bg" cx="60" cy="60" r="50"/>
+                                    <circle class="ring-fg" cx="60" cy="60" r="50"/>
+                                    <text class="ring-text" x="60" y="66" text-anchor="middle">70%</text>
+                                </svg>
+                            </div>
+                            <div class="monitor-right">
+                                <div class="data-item"><div class="num">12,843</div><div class="label">今日追番</div></div>
+                                <div class="data-item"><div class="num">328</div><div class="label">新增剧集</div></div>
+                                <div class="data-item"><div class="num">9.8</div><div class="label">用户评分</div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- ===== 核心优势 ===== -->
+        <section class="section" id="section-advantage">
+            <div class="container">
+                <div class="section-title-wrap">
+                    <h2 class="section-title">为什么选择<span class="highlight">九九夜夜妹子</span></h2>
+                    <p class="section-subtitle">六重优势，打造极致追番体验</p>
+                </div>
+                <div class="advantage-grid">
+                    <div class="advantage-card">
+                        <div class="advantage-icon"><i class="fa-solid fa-database"></i></div>
+                        <h3 class="advantage-title">海量片库</h3>
+                        <p class="advantage-desc">万部番剧一网打尽，从经典神作到当季新番，总有你的菜。</p>
+                    </div>
+                    <div class="advantage-card">
+                        <div class="advantage-icon"><i class="fa-solid fa-clapperboard"></i></div>
+                        <h3 class="advantage-title">高清画质</h3>
+                        <p class="advantage-desc">4K超清视觉体验，帧帧细腻，让每一帧画面都充满感动。</p>
+                    </div>
+                    <div class="advantage-card">
+                        <div class="advantage-icon"><i class="fa-solid fa-robot"></i></div>
+                        <h3 class="advantage-title">智能推荐</h3>
+                        <p class="advantage-desc">AI学习你的喜好，为你量身定制专属追番片单。</p>
+                    </div>
+                    <div class="advantage-card">
+                        <div class="advantage-icon"><i class="fa-solid fa-comments"></i></div>
+                        <h3 class="advantage-title">弹幕社区</h3>
+                        <p class="advantage-desc">实时弹幕互动，找同好聊剧情，追番不再孤单。</p>
+                    </div>
+                    <div class="advantage-card">
+                        <div class="advantage-icon"><i class="fa-solid fa-mobile-screen"></i></div>
+                        <h3 class="advantage-title">多端同步</h3>
+                        <p class="advantage-desc">手机、平板、电视无缝切换，进度自动同步不断档。</p>
+                    </div>
+                    <div class="advantage-card">
+                        <div class="advantage-icon"><i class="fa-solid fa-crown"></i></div>
+                        <h3 class="advantage-title">独家企划</h3>
+                        <p class="advantage-desc">声优访谈、幕后花絮、原创专栏，独家内容精彩不断。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- ===== 精选视频 ===== -->
+        <section class="section video-section" id="section-video">
+            <div class="container">
+                <div class="section-title-wrap">
+                    <h2 class="section-title">精选<span class="highlight">视频</span>推荐</h2>
+                    <p class="section-subtitle">每天为你挑选最值得看的内容</p>
+                </div>
+                <div class="video-grid">
+                    <div class="video-card">
+                        <div class="video-thumbnail" style="background:linear-gradient(135deg,#1a1a40,#4a2c7a);">
+                            <span class="cat-tag"><i class="fa-solid fa-fire"></i> 热门</span>
+                            <div class="play-btn"><i class="fa-solid fa-play"></i></div>
+                            <span class="video-duration">24:30</span>
+                        </div>
+                        <div class="video-info">
+                            <h3 class="video-title">《星之彼岸》第12话 永恒之约</h3>
+                            <p class="video-desc">命运的齿轮再次转动，少年少女在星空下许下的约定能否实现？</p>
+                            <div class="video-meta"><span><i class="fa-solid fa-eye"></i> 128万</span><span><i class="fa-solid fa-thumbs-up"></i> 2.4万</span></div>
+                            <div class="video-tags"><span class="tag-video">科幻恋爱</span><span class="tag">连载中</span></div>
+                        </div>
+                    </div>
+                    <div class="video-card">
+                        <div class="video-thumbnail" style="background:linear-gradient(135deg,#0d3b4f,#1b6b8a);">
+                            <span class="cat-tag"><i class="fa-solid fa-star"></i> 剧场版</span>
+                            <div class="play-btn"><i class="fa-solid fa-play"></i></div>
+                            <span class="video-duration">01:40</span>
+                        </div>
+                        <div class="video-info">
+                            <h3 class="video-title">《风之誓言》剧场版预告</h3>
+                            <p class="video-desc">少年踏上征程，一场关于勇气与成长的奇幻冒险即将开启。</p>
+                            <div class="video-meta"><span><i class="fa-solid fa-eye"></i> 95万</span><span><i class="fa-solid fa-thumbs-up"></i> 1.8万</span></div>
+                            <div class="video-tags"><span class="tag-video">奇幻冒险</span><span class="tag">预告片</span></div>
+                        </div>
+                    </div>
+                    <div class="video-card">
+                        <div class="video-thumbnail" style="background:linear-gradient(135deg,#2d1b69,#5b2c8e);">
+                            <span class="cat-tag"><i class="fa-solid fa-list"></i> 导视</span>
+                            <div class="play-btn"><i class="fa-solid fa-play"></i></div>
+                            <span class="video-duration">08:15</span>
+                        </div>
+                        <div class="video-info">
+                            <h3 class="video-title">2025新番导视·冬季篇</h3>
+                            <p class="video-desc">冬季新番全面盘点，30+部作品抢先看，这个冬天不怕剧荒！</p>
+                            <div class="video-meta"><span><i class="fa-solid fa-eye"></i> 210万</span><span><i class="fa-solid fa-thumbs-up"></i> 5.2万</span></div>
+                            <div class="video-tags"><span class="tag-video">新番盘点</span><span class="tag">原创</span></div>
+                        </div>
+                    </div>
+                    <div class="video-card">
+                        <div class="video-thumbnail" style="background:linear-gradient(135deg,#1a2a5e,#3b4a8a);">
+                            <span class="cat-tag"><i class="fa-solid fa-book-open"></i> 解析</span>
+                            <div class="play-btn"><i class="fa-solid fa-play"></i></div>
+                            <span class="video-duration">18:52</span>
+                        </div>
+                        <div class="video-info">
+                            <h3 class="video-title">《千与千寻》深度解析</h3>
+                            <p class="video-desc">揭开宫崎骏经典之作背后的隐喻与象征，你看懂了多少？</p>
+                            <div class="video-meta"><span><i class="fa-solid fa-eye"></i> 158万</span><span><i class="fa-solid fa-thumbs-up"></i> 3.6万</span></div>
+                            <div class="video-tags"><span class="tag-video">经典解析</span><span class="tag">吉卜力</span></div>
+                        </div>
+                    </div>
+                    <div class="video-card">
+                        <div class="video-thumbnail" style="background:linear-gradient(135deg,#5e2a4a,#8a3b66);">
+                            <span class="cat-tag"><i class="fa-solid fa-microphone"></i> 专访</span>
+                            <div class="play-btn"><i class="fa-solid fa-play"></i></div>
+                            <span class="video-duration">15:20</span>
+                        </div>
+                        <div class="video-info">
+                            <h3 class="video-title">声优访谈：花泽香菜</h3>
+                            <p class="video-desc">知名声优花泽香菜访谈，聊聊配音背后的趣事和心路历程。</p>
+                            <div class="video-meta"><span><i class="fa-solid fa-eye"></i> 87万</span><span><i class="fa-solid fa-thumbs-up"></i> 1.2万</span></div>
+                            <div class="video-tags"><span class="tag-video">声优专访</span><span class="tag">访谈</span></div>
+                        </div>
+                    </div>
+                    <div class="video-card">
+                        <div class="video-thumbnail" style="background:linear-gradient(135deg,#1b3a2a,#2c6b46);">
+                            <span class="cat-tag"><i class="fa-solid fa-flag-checkered"></i> 完结</span>
+                            <div class="play-btn"><i class="fa-solid fa-play"></i></div>
+                            <span class="video-duration">32:40</span>
+                        </div>
+                        <div class="video-info">
+                            <h3 class="video-title">《进击的巨人》最终季回顾</h3>
+                            <p class="video-desc">十年艾伦的旅程终于迎来终章，一起回顾这段宏伟史诗。</p>
+                            <div class="video-meta"><span><i class="fa-solid fa-eye"></i> 320万</span><span><i class="fa-solid fa-thumbs-up"></i> 8.8万</span></div>
+                            <div class="video-tags"><span class="tag-video">完结纪念</span><span class="tag">史诗</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- ===== 相关资讯 ===== -->
+        <section class="section news-section" id="section-news">
+            <div class="container">
+                <div class="section-title-wrap">
+                    <h2 class="section-title">相关资讯</h2>
+                    <p class="section-subtitle">动漫圈新鲜事，一网打尽</p>
+                    <div class="section-divider"></div>
+                </div>
+                <div class="news-grid">
+                    <div class="news-card">
+                        <div class="news-date">2026-02-18</div>
+                        <h3 class="news-title">2026年冬季新番人气榜出炉</h3>
+                        <p class="news-excerpt">本季度新番人气投票结果揭晓，多部作品好评如潮，你追了哪几部？</p>
+                        <a href="#" class="news-link">查看详情 →</a>
+                    </div>
+                    <div class="news-card">
+                        <div class="news-date">2026-02-12</div>
+                        <h3 class="news-title">《鬼灭之刃》新剧场版官宣定档</h3>
+                        <p class="news-excerpt">官方公布最新剧场版制作消息，鳄鱼老师全新剧情即将登陆大银幕。</p>
+                        <a href="#" class="news-link">查看详情 →</a>
+                    </div>
+                    <div class="news-card">
+                        <div class="news-date">2026-01-28</div>
+                        <h3 class="news-title">国产动画《三体》第二季正式启动</h3>
+                        <p class="news-excerpt">备受期待的科幻巨制《三体》动画第二季宣布启动，制作团队透露更多细节。</p>
+                        <a href="#" class="news-link">查看详情 →</a>
+                    </div>
+                    <div class="news-card">
+                        <div class="news-date">2026-01-15</div>
+                        <h3 class="news-title">宫崎骏获奥斯卡终身成就奖</h3>
+                        <p class="news-excerpt">动画大师宫崎骏再获国际殊荣，回顾其辉煌的创作生涯。</p>
+                        <a href="#" class="news-link">查看详情 →</a>
+                    </div>
+                    <div class="news-card">
+                        <div class="news-date">2026-01-08</div>
+                        <h3 class="news-title">《海贼王》动画25周年纪念企划公布</h3>
+                        <p class="news-excerpt">路飞的冒险之旅已走过四分之一世纪，官方公布多项周年庆典活动。</p>
+                        <a href="#" class="news-link">查看详情 →</a>
+                    </div>
+                    <div class="news-card">
+                        <div class="news-date">2026-01-02</div>
+                        <h3 class="news-title">新海诚导演新作首发预告</h3>
+                        <p class="news-excerpt">新海诚继《铃芽之旅》后公布全新作品预告，唯美画风依旧。</p>
+                        <a href="#" class="news-link">查看详情 →</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- ===== 常见问题 ===== -->
+        <section class="section faq-section" id="section-faq">
+            <div class="container">
+                <div class="section-title-wrap">
+                    <h2 class="section-title">常见问题</h2>
+                    <p class="section-subtitle">关于动漫的冷知识，这里都有答案</p>
+                </div>
+                <div class="faq-list">
+                    <div class="faq-card">
+                        <div class="faq-item active">
+                            <div class="faq-question">
+                                <i class="fa-solid fa-spirit-animal fa-dragon"></i>
+                                <span class="q-text">《千与千寻》中的无脸男真的代表欲望吗？</span>
+                                <i class="fa-solid fa-chevron-down"></i>
+                            </div>
+                            <div class="faq-answer">
+                                <ul>
+                                    <li>无脸男在片中象征被现代消费社会异化的"空人"，他没有面孔，却渴望被认同。</li>
+                                    <li>他通过吞噬一切来填补内心的空虚，暗示人对物质的欲望永无止境。</li>
+                                    <li>千寻对他保持平等态度，让他学会节制，最终获得救赎。</li>
+                                    <li>宫崎骏曾说无脸男代表现代社会的孤独与迷失。</li>
+                                    <li>该角色已成为日本动漫史上最具象征意义的形象之一。</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="faq-card">
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <i class="fa-solid fa-skull"></i>
+                                <span class="q-text">《海贼王》路飞的橡胶果实觉醒有多强？</span>
+                                <i class="fa-solid fa-chevron-down"></i>
+                            </div>
+                            <div class="faq-answer">
+                                <ul>
+                                    <li>五档尼卡形态是橡胶果实觉醒的终极形态，拥有改变周围环境为橡胶的能力。</li>
+                                    <li>尼卡形态下路飞的身体强度和速度大幅提升，甚至能抓住闪电攻击。</li>
+                                    <li>觉醒能力使路飞能将敌人和地形化为橡胶，极大增强战斗灵活性。</li>
+                                    <li>该形态对应"解放的战士"尼卡传说，是故事中重要的伏笔。</li>
+                                    <li>路飞的橡胶果实实际上是动物系幻兽种·人人果实·尼卡形态。</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="faq-card">
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <i class="fa-solid fa-torii-gate"></i>
+                                <span class="q-text">《进击的巨人》艾伦最后真的牺牲了吗？</span>
+                                <i class="fa-solid fa-chevron-down"></i>
+                            </div>
+                            <div class="faq-answer">
+                                <ul>
+                                    <li>在漫画结局中，艾伦被三笠杀死，结束了地鸣灭世的行动。</li>
+                                    <li>艾伦的牺牲实现了帕拉迪岛短暂和平，但百年后战争仍不可避免。</li>
+                                    <li>他通过"进击的巨人"的能力操控过去的记忆，策划了整个计划。</li>
+                                    <li>谏山创表示结局的开放式设计是为了引发读者对战争的思考。</li>
+                                    <li>艾伦死后，他的头骨被埋在树下，那棵大树成为经典意象。</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="faq-card">
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <i class="fa-solid fa-feather"></i>
+                                <span class="q-text">《紫罗兰永恒花园》薇尔莉特最后和谁在一起了？</span>
+                                <i class="fa-solid fa-chevron-down"></i>
+                            </div>
+                            <div class="faq-answer">
+                                <ul>
+                                    <li>故事结局中，薇尔莉特与少佐基尔伯特已经产生深厚的情感羁绊。</li>
+                                    <li>在小说原著中，基尔伯特最后与薇尔莉特重逢，两人确认了彼此的爱意。</li>
+                                    <li>动画剧场版补充了两人重逢的感人场景，薇尔莉特终于明白了"爱"的含义。</li>
+                                    <li>薇尔莉特对少佐的感情从依赖升华为真正的爱情，这是她成长的体现。</li>
+                                    <li>该结局印证了"爱"是贯穿全作的核心主题。</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="faq-card">
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <i class="fa-solid fa-cloud-sun"></i>
+                                <span class="q-text">《你的名字》和《天气之子》是同一个宇宙观吗？</span>
+                                <i class="fa-solid fa-chevron-down"></i>
+                            </div>
+                            <div class="faq-answer">
+                                <ul>
+                                    <li>两部作品确实处于同一世界线，共享时间线设定。</li>
+                                    <li>《天气之子》中出现过《你的名字》的男女主角泷和宫水三叶。</li>
+                                    <li>新海诚官方设定集中确认了两部作品的时间线为2016年至2024年。</li>
+                                    <li>《天气之子》的雨天设定被认为与《你的名字》的彗星事件有关联。</li>
+                                    <li>新海诚通过这种方式构建了"新海诚宇宙"的雏形。</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="faq-card">
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <i class="fa-solid fa-meteor"></i>
+                                <span class="q-text">《EVA》新剧场版终章的结局如何解读？</span>
+                                <i class="fa-solid fa-chevron-down"></i>
+                            </div>
+                            <div class="faq-answer">
+                                <ul>
+                                    <li>《终》的结局告别了EVA世界的循环，真嗣选择接受成长、拥抱现实。</li>
+                                    <li>庵野秀明通过"补完计划"的取消，象征对旧作忧郁氛围的彻底超越。</li>
+                                    <li>最后真嗣与真希波在现实车站重逢，暗示新的开始。</li>
+                                    <li>该结局被许多影评人视为庵野本人的自我和解与治愈。</li>
+                                    <li>"再见了，所有的EVANGELION"这句经典台词，既是告别也是新生。</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- ===== 评论留言 ===== -->
+        <section class="section comment-section" id="section-comment">
+            <div class="container">
+                <div class="section-title-wrap">
+                    <h2 class="section-title">评论留言</h2>
+                    <p class="section-subtitle">听听大家怎么说</p>
+                    <div class="section-divider"></div>
+                </div>
+                <div class="comment-wrapper">
+                    <div class="comment-form-wrap">
+                        <div class="comment-form-inner">
+                            <input type="text" placeholder="你的昵称" maxlength="20">
+                            <textarea placeholder="写下你对本站剧集、功能的看法与建议..."></textarea>
+                            <button class="comment-submit"><i class="fa-solid fa-arrow-up"></i> 发布留言</button>
+                        </div>
+                    </div>
+                    <div class="comment-list-wrap">
+                        <div class="comment-list" id="comment-list">
+                            <!-- JS动态渲染 -->
+                        </div>
+                        <div class="load-more-tip"><i class="fa-solid fa-chevron-down"></i> 向下滑动查看更多留言</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- ===== 页脚 ===== -->
+    <footer class="site-footer">
+        <div class="container">
+            <p class="footer-copy">© 2026 九九夜夜妹子 版权所有 · <a href="#">关于我们</a> · <a href="#">免责声明</a> · 本站所有内容仅供学习交流，请于24小时内删除</p>
+        </div>
+    </footer>
+    <!-- ===== 结构化数据JSON-LD ===== -->
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [{
+                "@type": "Question",
+                "name": "《千与千寻》中的无脸男真的代表欲望吗？",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "无脸男在片中象征被现代消费社会异化的空人，他没有面孔，却渴望被认同；他通过吞噬一切来填补内心的空虚，暗示人对物质的欲望永无止境。千寻对他保持平等态度，让他学会节制，最终获得救赎。"
+                }
+            }, {
+                "@type": "Question",
+                "name": "《海贼王》路飞的橡胶果实觉醒有多强？",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "五档尼卡形态是橡胶果实觉醒的终极形态，拥有改变周围环境为橡胶的能力，身体强度和速度大幅提升。该形态对应解放的战士尼卡传说，路飞的橡胶果实实际上是动物系幻兽种·人人果实·尼卡形态。"
+                }
+            }, {
+                "@type": "Question",
+                "name": "《进击的巨人》艾伦最后真的牺牲了吗？",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "在漫画结局中，艾伦被三笠杀死，结束了地鸣灭世的行动。艾伦的牺牲实现了帕拉迪岛短暂和平，但百年后战争仍不可避免。谏山创表示开放式结局旨在引发读者对战争的思考。"
+                }
+            }, {
+                "@type": "Question",
+                "name": "《紫罗兰永恒花园》薇尔莉特最后和谁在一起了？",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "故事结局中，薇尔莉特与少佐基尔伯特产生了深厚的情感羁绊，在小说原著中确认了彼此的爱意。动画剧场版补充了两人重逢的感人场景，薇尔莉特终于明白了爱的含义。"
+                }
+            }, {
+                "@type": "Question",
+                "name": "《你的名字》和《天气之子》是同一个宇宙观吗？",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "两部作品确实处于同一世界线，共享时间线设定。《天气之子》中出现过《你的名字》的泷和三叶，新海诚官方设定集确认了时间线，构建了新海诚宇宙。"
+                }
+            }, {
+                "@type": "Question",
+                "name": "《EVA》新剧场版终章的结局如何解读？",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "《终》的结局告别了EVA世界的循环，真嗣选择接受成长、拥抱现实。庵野秀明通过补完计划的取消，象征对旧作忧郁氛围的彻底超越。最后真嗣与真希波在现实车站重逢，暗示新的开始。"
+                }
+            }]
+        }
+    </script>
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "VideoObject",
+            "name": "九九夜夜妹子精选视频推荐",
+            "description": "九九夜夜妹子平台的精选视频内容，包含新番导视、经典解析、声优访谈等精彩内容。",
+            "thumbnailUrl": "/images/video-thumb.jpg",
+            "publisher": {
+                "@type": "Organization",
+                "name": "九九夜夜妹子"
+            },
+            "hasPart": [{
+                "@type": "VideoObject",
+                "name": "《星之彼岸》第12话 永恒之约",
+                "description": "科幻恋爱番《星之彼岸》第12话，命运齿轮再次转动。"
+            }, {
+                "@type": "VideoObject",
+                "name": "2025新番导视·冬季篇",
+                "description": "冬季新番全面盘点，30+部作品抢先看。"
+            }]
+        }
+    </script>
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "Article",
+            "name": "九九夜夜妹子2026年动漫资讯总览",
+            "headline": "九九夜夜妹子最新动漫资讯与行业动态",
+            "description": "九九夜夜妹子整理的最新动漫资讯，覆盖新番人气榜、剧场版定档、业界动态等内容。",
+            "datePublished": "2026-02-18",
+            "publisher": {
+                "@type": "Organization",
+                "name": "九九夜夜妹子"
+            }
+        }
+    </script>
+    <!-- ===== 自定义JS ===== -->
+    <script>
+        // ===== 粒子背景 =====
+        (function() {
+            const canvas = document.getElementById('particle-canvas');
+            const ctx = canvas.getContext('2d');
+            let w, h, particles = [];
+            const colors = ['#9D7BFF', '#FF6B9D', '#C4B0FF', '#7B5CE7'];
+            const num = 60;
+            function resize() {
+                w = canvas.width = window.innerWidth;
+                h = canvas.height = window.innerHeight;
+            }
+            resize();
+            window.addEventListener('resize', resize);
+            class Particle {
+                constructor() {
+                    this.x = Math.random() * w;
+                    this.y = Math.random() * h;
+                    this.r = Math.random() * 3 + 1;
+                    this.c = colors[Math.floor(Math.random() * colors.length)];
+                    this.vx = (Math.random() - 0.5) * 0.5;
+                    this.vy = (Math.random() - 0.5) * 0.5;
+                }
+                update() {
+                    this.x += this.vx;
+                    this.y += this.vy;
+                    if (this.x < 0 || this.x > w) this.vx *= -1;
+                    if (this.y < 0 || this.y > h) this.vy *= -1;
+                }
+                draw() {
+                    ctx.globalAlpha = 0.6;
+                    ctx.fillStyle = this.c;
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+            function init() {
+                particles = [];
+                for (let i = 0; i < num; i++) particles.push(new Particle());
+            }
+            init();
+            function tick() {
+                ctx.clearRect(0, 0, w, h);
+                particles.forEach(p => { p.update();
+                    p.draw(); });
+                // 连线
+                ctx.globalAlpha = 0.08;
+                ctx.strokeStyle = '#9D7BFF';
+                for (let i = 0; i < particles.length; i++) {
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const dx = particles[i].x - particles[j].x;
+                        const dy = particles[i].y - particles[j].y;
+                        const d = Math.sqrt(dx * dx + dy * dy);
+                        if (d < 140) {
+                            ctx.beginPath();
+                            ctx.moveTo(particles[i].x, particles[i].y);
+                            ctx.lineTo(particles[j].x, particles[j].y);
+                            ctx.stroke();
+                        }
+                    }
+                }
+                requestAnimationFrame(tick);
+            }
+            tick();
+        })();
+        // ===== FAQ手风琴 =====
+        document.querySelectorAll('.faq-item').forEach(item => {
+            const q = item.querySelector('.faq-question');
+            q.addEventListener('click', function() {
+                const isActive = item.classList.contains('active');
+                document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+                if (!isActive) item.classList.add('active');
+            });
+        });
+        // 默认第一条展开（已在HTML中标记active）
+        // ===== 评论动态生成 =====
+        (function() {
+            const list = document.getElementById('comment-list');
+            if (!list) return;
+            const comments = [
+                { nick: '追番少女小圆', avatar: '🌸', tag: '热议',
+                    text: '这家网站追番体验太好了，画质清晰，加载很快，弹幕氛围也超棒！', days: 1, like: 321, reply: 18 },
+                { nick: '二次元老宅', avatar: '🎮', tag: '理性',
+                    text: '片库真的全，连一些冷门老番都能找到，给力！希望继续保持。', days: 1, like: 150, reply: 12 },
+                { nick: '樱落满天星', avatar: '✨', tag: '热门',
+                    text: '评论区的番剧推荐都太合口味了，已经吃下好多安利！', days: 1, like: 278, reply: 22 },
+                { nick: '少年与海', avatar: '🏄', tag: '观点',
+                    text: '弹幕没有那些乱七八糟的剧透，这点真的太难得了。', days: 2, like: 96, reply: 8 },
+                { nick: '抹茶奶盖', avatar: '🍵', tag: '精彩',
+                    text: '每周更新的新番导视质量极高，UP主口味和我太对了！', days: 2, like: 205, reply: 15 },
+                { nick: '夏目贵志的猫', avatar: '🐱', tag: '讨论',
+                    text: '希望多出一些经典老番的高清修复版，童年回忆啊！', days: 3, like: 88, reply: 14 },
+                { nick: '夜斗神', avatar: '⚡', tag: '催更',
+                    text: '《星之彼岸》下集什么时候更新？等不及了啊啊啊！', days: 3, like: 310, reply: 28 },
+                { nick: '孤独美食家', avatar: '🍜', tag: '好评',
+                    text: '深夜补番神器，界面太舒服了，没有乱七八糟的广告。', days: 4, like: 186, reply: 9 },
+                { nick: '穿越时空的少女', avatar: '⏳', tag: '讨论',
+                    text: '看《你的名字》的时候哭成狗，动漫就是能触动人心。', days: 4, like: 420, reply: 35 },
+                { nick: '罗小黑本黑', avatar: '🐾', tag: '热议',
+                    text: '国产动画越来越好了，希望平台多收录一些优秀的国漫！', days: 5, like: 165, reply: 20 },
+                { nick: '认真看的观众', avatar: '📺', tag: '理性',
+                    text: '字幕组辛苦了，翻译质量很高，连梗都注释得很到位。', days: 5, like: 74, reply: 6 },
+                { nick: '漫游者阿柴', avatar: '🐕', tag: '观点',
+                    text: '追番列表功能很好用，就是能不能支持自定义排序？', days: 6, like: 42, reply: 11 },
+                { nick: '云端上的猫', avatar: '☁️', tag: '精彩',
+                    text: '声优访谈栏目请务必多安排！花泽香菜那期看了三遍！', days: 6, like: 233, reply: 17 },
+                { nick: '晓风残月', avatar: '🌙', tag: '热议',
+                    text: '《海贼王》25周年纪念企划报道太及时了，点赞！', days: 7, like: 92, reply: 7 },
+                { nick: '键盘侠小天', avatar: '⌨️', tag: '观点',
+                    text: '希望增加倍速播放时音调不变的功能，现在追番太慢了。', days: 7, like: 55, reply: 19 },
+                { nick: '迷路的麋鹿', avatar: '🦌', tag: '讨论',
+                    text: '有人看《咒术回战》新剧场版了吗？聊聊感受！', days: 8, like: 168, reply: 30 },
+                { nick: '阳光下的影子', avatar: '🌞', tag: '好评',
+                    text: '从其他平台转过来的，这里没有烦人的会员专属广告，舒服。', days: 8, like: 75, reply: 4 },
+                { nick: '咕咕机', avatar: '🕊️', tag: '催更',
+                    text: '说好的每周四更新呢？今天都周五了！催更！', days: 9, like: 310, reply: 25 },
+                { nick: '空白格', avatar: '⬜', tag: '理性',
+                    text: '建议评论区加个按时间排序的按钮，想看最新讨论方便些。', days: 9, like: 38, reply: 10 },
+                { nick: '拾光者', avatar: '📷', tag: '经典',
+                    text: '《千与千寻》解析视频做得太好了，看完又重刷了一遍电影。', days: 10, like: 246, reply: 21 },
+                { nick: '被窝指挥官', avatar: '🛏️', tag: '热议',
+                    text: '建议出一个夜间模式自动切换功能，深夜追番眼睛舒服点。', days: 10, like: 89, reply: 14 },
+                { nick: '小星星', avatar: '⭐', tag: '好评',
+                    text: '网站设计得很有审美，配色舒服，字体大小也刚好。', days: 11, like: 64, reply: 3 },
+                { nick: '冒险者公会', avatar: '🗡️', tag: '讨论',
+                    text: '异世界番太多了，希望能多推荐一些悬疑推理类的佳作。', days: 11, like: 103, reply: 16 },
+                { nick: '阿良良木', avatar: '🦇', tag: '观点',
+                    text: '《物语系列》什么时候引进？正版渠道太少了。', days: 12, like: 77, reply: 8 },
+                { nick: '蒸汽波少女', avatar: '🎧', tag: '精彩',
+                    text: '配乐品味绝了！每期视频的BGM都好听到想找歌单！', days: 12, like: 180, reply: 12 },
+                { nick: '没有感情的追番机器', avatar: '🤖', tag: '热议',
+                    text: '一天能刷完一部24集的年番，我是不是没救了？', days: 13, like: 260, reply: 33 },
+                { nick: '手办收藏家', avatar: '🧸', tag: '理性',
+                    text: '周边资讯栏目做起来吧！想看最新的手办开箱情报！', days: 13, like: 59, reply: 6 },
+                { nick: '西瓜太郎', avatar: '🍉', tag: '讨论',
+                    text: '夏天就是要看热血番！推荐几部最燃的运动番吧！', days: 14, like: 96, reply: 21 },
+                { nick: '风见幽香', avatar: '🌻', tag: '好评',
+                    text: '农闲的时候每天都在九九夜夜妹子追番，简直就是精神食粮。', days: 14, like: 45, reply: 5 },
+                { nick: '钢铁直男', avatar: '⚙️', tag: '观点',
+                    text: '机甲类的番剧能不能多分一个类目？找起来太累了！', days: 15, like: 33, reply: 9 },
+                { nick: '有生之年', avatar: '⏰', tag: '催更',
+                    text: '《全职猎人》有生之年能看到完结吗？平台敢不敢引进！', days: 15, like: 410, reply: 45 },
+                { nick: '甜掉牙', avatar: '🍬', tag: '热议',
+                    text: '恋爱番的糖分太高了！《堀与宫村》二刷完了还在回味！', days: 16, like: 156, reply: 18 },
+                { nick: '秃头程序猿', avatar: '💻', tag: '理性',
+                    text: '希望播放器支持记忆进度，每次换设备都要重新找看到哪了。', days: 16, like: 27, reply: 13 },
+                { nick: '山田同学', avatar: '🎒', tag: '讨论',
+                    text: '学生党求推荐适合通勤看的短番，每集10分钟那种！', days: 17, like: 66, reply: 14 },
+                { nick: '静静看番', avatar: '🙈', tag: '好评',
+                    text: '好喜欢这里的评论区氛围，大家都好温柔，没有撕逼。', days: 17, like: 122, reply: 7 },
+                { nick: '夜行御史', avatar: '🌔', tag: '观点',
+                    text: '《银河英雄传说》的条目麻烦核对一下，年份标注好像有误。', days: 18, like: 2, reply: 4 },
+                { nick: '青空之下', avatar: '🌐', tag: '讨论',
+                    text: '剧场版和TV版之间有什么联动吗？求科普！', days: 18, like: 54, reply: 17 },
+                { nick: '别总欺负我', avatar: '😤', tag: '热议',
+                    text: '为什么《电锯人》第二季还没消息？等麻了！', days: 19, like: 190, reply: 22 },
+                { nick: '月见酒', avatar: '🍶', tag: '经典',
+                    text: '《昭和元禄落语心中》这部冷门佳作，在这里居然能找到，感动！', days: 19, like: 88, reply: 6 },
+                { nick: '蜜桃乌龙', avatar: '🍑', tag: '好评',
+                    text: '字幕有简体繁体切换功能吗？家人看繁体比较习惯。', days: 20, like: 24, reply: 11 },
+                { nick: '野生蘑菇', avatar: '🍄', tag: '讨论',
+                    text: '《来自深渊》第三季的剧情感觉越来越黑暗了！有人同感吗？', days: 20, like: 143, reply: 27 },
+                { nick: '深海微光', avatar: '🌊', tag: '观点',
+                    text: '建议把OVA、剧场版跟TV动画分开显示，不然容易混淆。', days: 21, like: 49, reply: 8 },
+                { nick: '热心市民小王', avatar: '😊', tag: '催更',
+                    text: '催更《间客》动画！小说都完结好几年了！', days: 21, like: 210, reply: 15 },
+                { nick: '三日月宗近', avatar: '⚔️', tag: '经典',
+                    text: '刀剑乱舞的粉丝有吗？希望看到更多刀男相关的独家内容！', days: 22, like: 76, reply: 9 },
+                { nick: '蓬莱山辉夜', avatar: '🌕', tag: '热议',
+                    text: '居然还有《竹取物语》相关企划？太期待了！', days: 22, like: 63, reply: 5 },
+                { nick: '坂田银时的萨达哈鲁', avatar: '🛸', tag: '讨论',
+                    text: '《银魂》的结局看了十遍还是想哭，永远的万事屋！', days: 23, like: 280, reply: 31 },
+                { nick: '秋刀鱼之味', avatar: '🎣', tag: '经典',
+                    text: '《未闻花名》面码的眼泪至今没干，泪崩！', days: 23, like: 175, reply: 19 },
+                { nick: '无敌破坏王', avatar: '👾', tag: '理性',
+                    text: '加载速度可以再优化一下，有些网速慢的地方视频缓冲太久。', days: 24, like: 31, reply: 12 },
+                { nick: '蓝色多瑙河', avatar: '🎵', tag: '好评',
+                    text: '音乐番的资源比其他站全太多，为此打满分！', days: 24, like: 94, reply: 7 }
+            ];
+            const tagIcons = {
+                '热议': 'fire',
+                '理性': 'balance-scale',
+                '热门': 'star',
+                '观点': 'eye',
+                '精彩': 'gem',
+                '讨论': 'comments',
+                '催更': 'bell',
+                '好评': 'thumbs-up',
+                '经典': 'award'
+            };
+            function timeAgo(days, hours) {
+                const now = new Date();
+                const d = new Date(now);
+                d.setDate(d.getDate() - days);
+                d.setHours(d.getHours() - hours);
+                return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(
+                    2, '0') + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2,
+                '0');
+            }
+            // 排序：按days和hours降序
+            const sorted = comments.sort((a, b) => {
+                if (a.days !== b.days) return a.days - b.days;
+                return a.hours - b.hours;
+            });
+            // 生成HTML
+            let html = '';
+            sorted.forEach((c, i) => {
+                const tagIcon = tagIcons[c.tag] || 'tag';
+                const like = Math.floor(Math.random() * 1000);
+                const reply = Math.floor(Math.random() * 50);
+                const avatarColors = ['#6C5CE7', '#FD79A8', '#00B894', '#FDCB6E', '#E17055', '#74B9FF'];
+                const ac = avatarColors[i % avatarColors.length];
+                html += `
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="comment-user">
+                                <div class="comment-avatar" style="background:${ac}">${c.avatar}</div>
+                                <span class="comment-nick">${c.nick}</span>
+                            </div>
+                            <span class="comment-time">${timeAgo(c.days, c.hours || 0)}</span>
+                        </div>
+                        <div class="comment-tag"><span><i class="fa-solid fa-${tagIcon}"></i> ${c.tag}</span></div>
+                        <div class="comment-text">${c.text}</div>
+                        <div class="comment-footer">
+                            <span class="comment-reply"><i class="fa-regular fa-comment"></i> 回复</span>
+                            <div class="comment-actions">
+                                <span><i class="fa-regular fa-thumbs-up"></i> ${like}</span>
+                                <span><i class="fa-regular fa-comment-dots"></i> ${reply}</span>
+                            </div>
+                        </div>
+                    </div>`;
+            });
+            list.innerHTML = html;
+        })();
+        // ===== 平滑滚动 =====
+        document.querySelectorAll('.nav-menu a[href^="#"], .btn-primary, .btn-secondary').forEach(a => {
+            a.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href && href.startsWith('#')) {
+                    const el = document.querySelector(href);
+                    if (el) {
+                        e.preventDefault();
+                        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
